@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-df = pd.read_csv('boids_resultados.csv', skiprows=6)
+df = pd.read_csv('comportamiento_colectivo.csv', skiprows=6)
 df = df.rename(columns={
     'peso_alineacion': 'alineacion',
     'polarizacion': 'pol',

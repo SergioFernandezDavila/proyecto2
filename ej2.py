@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-df = pd.read_csv('trafico_resultados.csv', skiprows=6)
+df = pd.read_csv('trafico.csv', skiprows=6)
 df = df.rename(columns={
     'num_coches': 'coches',
     'p_frenado': 'p',

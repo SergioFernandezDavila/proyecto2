@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-df = pd.read_csv('hormigas_resultados.csv', skiprows=6)
+df = pd.read_csv('hormigas.csv', skiprows=6)
 df = df.rename(columns={
     'tasa_evaporacion': 'evap',
     'comida_recolectada': 'comida',
