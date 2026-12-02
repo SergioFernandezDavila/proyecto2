@@ -23,9 +23,6 @@ to setup
 end
 
 to go
-  ;; Calcular nuevos rumbos de forma síncrona antes de mover
-  let nuevos-headings []
-
   ask turtles [
     let vecinos other turtles in-radius radio_vision
 
@@ -40,10 +37,12 @@ to go
       let sep-y 0
       if any? muy-cercanos [
         ask muy-cercanos [
-          ;; Dirección opuesta hacia cada vecino cercano
-          let angulo-opuesto ([towards myself] of self)
-          set sep-x sep-x + sin angulo-opuesto
-          set sep-y sep-y + cos angulo-opuesto
+          ;; Evitar error si ambos agentes están en la exacta misma coordenada
+          if distance myself > 0 [
+            let angulo-opuesto towards myself
+            set sep-x sep-x + sin angulo-opuesto
+            set sep-y sep-y + cos angulo-opuesto
+          ]
         ]
       ]
 
@@ -52,12 +51,16 @@ to go
       let ali-y sum [cos heading] of vecinos
 
       ;; 3. Cohesión (hacia el centro de masa de vecinos visibles)
-      ;; Nota: en mundos con wrapping, towardsxy usa la distancia más corta en el toro
       let cx mean [xcor] of vecinos
       let cy mean [ycor] of vecinos
-      let angulo-coh towardsxy cx cy
-      let coh-x sin angulo-coh
-      let coh-y cos angulo-coh
+      let coh-x 0
+      let coh-y 0
+      ;; Evitar error si el centro de masa coincide exactamente con la posición actual
+      if distancexy cx cy > 0 [
+        let angulo-coh towardsxy cx cy
+        set coh-x sin angulo-coh
+        set coh-y cos angulo-coh
+      ]
 
       ;; Combinación ponderada descomponiendo con sin/cos (NetLogo 0°=Norte: dx=sin, dy=cos)
       let total-x (peso_separacion * sep-x) + (peso_alineacion * ali-x) + (peso_cohesion * coh-x)
@@ -96,6 +99,11 @@ to-report vecinos_promedio
 end]]></code>
   <widgets>
     <view x="368" wrappingAllowedX="true" y="10" frameRate="30.0" minPycor="-16" height="434" showTickCounter="true" patchSize="13.0" fontSize="10" wrappingAllowedY="true" width="434" tickCounterLabel="ticks" maxPycor="16" updateMode="0" maxPxcor="16" minPxcor="-16"></view>
+    <button x="35" y="5" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="55" display="iniciar">setup</button>
+    <button x="95" y="5" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="55" display="correr">go</button>
+    <slider x="20" step="0.1" y="60" max="5" width="250" display="peso_separacion" height="50" min="0" direction="Horizontal" default="1.5" variable="peso_separacion"></slider>
+    <slider x="20" step="0.1" y="125" max="5" width="250" display="peso_alineacion" height="50" min="0" direction="Horizontal" default="1.0" variable="peso_alineacion"></slider>
+    <slider x="20" step="0.1" y="190" max="5" width="250" display="peso_cohesion" height="50" min="0" direction="Horizontal" default="1.0" variable="peso_cohesion"></slider>
   </widgets>
   <info>## WHAT IS IT?
 
@@ -175,6 +183,85 @@ end]]></code>
         <point x="195" y="293"></point>
         <point x="195" y="150"></point>
         <point x="300" y="150"></point>
+      </polygon>
+    </shape>
+    <shape name="bird" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="165"></point>
+        <point x="90" y="270"></point>
+        <point x="120" y="300"></point>
+        <point x="180" y="300"></point>
+        <point x="210" y="270"></point>
+        <point x="165" y="165"></point>
+      </polygon>
+      <rectangle endX="180" startY="105" marked="true" color="-1920102913" endY="237" startX="120" filled="true"></rectangle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="105"></point>
+        <point x="120" y="75"></point>
+        <point x="105" y="45"></point>
+        <point x="121" y="6"></point>
+        <point x="167" y="8"></point>
+        <point x="207" y="25"></point>
+        <point x="257" y="46"></point>
+        <point x="180" y="75"></point>
+        <point x="165" y="105"></point>
+      </polygon>
+      <circle x="128" y="21" marked="false" color="255" diameter="42" filled="true"></circle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="163" y="116"></point>
+        <point x="194" y="92"></point>
+        <point x="212" y="86"></point>
+        <point x="230" y="86"></point>
+        <point x="250" y="90"></point>
+        <point x="265" y="98"></point>
+        <point x="279" y="111"></point>
+        <point x="290" y="126"></point>
+        <point x="296" y="143"></point>
+        <point x="298" y="158"></point>
+        <point x="298" y="166"></point>
+        <point x="296" y="183"></point>
+        <point x="286" y="204"></point>
+        <point x="272" y="219"></point>
+        <point x="259" y="227"></point>
+        <point x="235" y="240"></point>
+        <point x="241" y="223"></point>
+        <point x="250" y="207"></point>
+        <point x="251" y="192"></point>
+        <point x="245" y="180"></point>
+        <point x="232" y="168"></point>
+        <point x="216" y="162"></point>
+        <point x="200" y="162"></point>
+        <point x="186" y="166"></point>
+        <point x="175" y="173"></point>
+        <point x="171" y="180"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="137" y="116"></point>
+        <point x="106" y="92"></point>
+        <point x="88" y="86"></point>
+        <point x="70" y="86"></point>
+        <point x="50" y="90"></point>
+        <point x="35" y="98"></point>
+        <point x="21" y="111"></point>
+        <point x="10" y="126"></point>
+        <point x="4" y="143"></point>
+        <point x="2" y="158"></point>
+        <point x="2" y="166"></point>
+        <point x="4" y="183"></point>
+        <point x="14" y="204"></point>
+        <point x="28" y="219"></point>
+        <point x="41" y="227"></point>
+        <point x="65" y="240"></point>
+        <point x="59" y="223"></point>
+        <point x="50" y="207"></point>
+        <point x="49" y="192"></point>
+        <point x="55" y="180"></point>
+        <point x="68" y="168"></point>
+        <point x="84" y="162"></point>
+        <point x="100" y="162"></point>
+        <point x="114" y="166"></point>
+        <point x="125" y="173"></point>
+        <point x="129" y="180"></point>
       </polygon>
     </shape>
     <shape name="box" rotatable="false" editableColorIndex="0">
